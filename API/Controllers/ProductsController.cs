@@ -40,7 +40,6 @@ public class ProductsController(IGenericRepository<Product> repo) : BaseApiContr
     public async Task<ActionResult> UpdateProduct(int id, Product product)
     {
         if (!ProductExists(id) || product.Id != id) return BadRequest("Cannot update this product");
-
         repo.Update(product);
         if (await repo.SaveAllAsync())
         {
@@ -67,7 +66,6 @@ public class ProductsController(IGenericRepository<Product> repo) : BaseApiContr
     public async Task<ActionResult<IReadOnlyList<string>>> GetBrandsAsync()
     {
         var spec = new BrandListSpecification();
-
         return Ok(await repo.ListAsync(spec));
     }
     [HttpGet("types")]

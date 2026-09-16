@@ -8,3 +8,5 @@ export type Product = {
   brand: string;
   quantityInstock: number;
 }
+
+

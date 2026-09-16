@@ -9,6 +9,11 @@ import { MatIcon } from '@angular/material/icon';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { MatListOption, MatSelectionList, MatSelectionListChange } from '@angular/material/list';
 import { ShopParams } from '../../shared/models/shopParams';
+import { MatCard } from '@angular/material/card';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { Pagination } from '../../shared/models/pagination';
+import { FormsModule } from '@angular/forms';
+import { SelectionChange } from '@angular/cdk/collections';
 
 @Component({
   selector: 'app-shop',
@@ -21,14 +26,17 @@ import { ShopParams } from '../../shared/models/shopParams';
     MatSelectionList,
     MatListOption,
     MatMenuTrigger,
-  ],
+    MatPaginator,
+    FormsModule,
+    MatIconButton
+],
   templateUrl: './shop.component.html',
   styleUrl: './shop.component.scss',
 })
 export class ShopComponent implements OnInit {
   private shopService = inject(ShopService);
   private dialogService = inject(MatDialog);
-  products = signal<Product[]>([]);
+  products = signal<null | Pagination<Product>>(null);
   sortOptions = [
     { name: 'Alphabettical', value: 'name' },
     { name: 'Price: Low-High', value: 'priceAsc' },
@@ -36,12 +44,14 @@ export class ShopComponent implements OnInit {
   ];
 
   shopParams = new ShopParams();
+  pageSizeOptions = [5, 10, 15, 20]
+
 
   ngOnInit(): void {
     this.initializeShop();
   }
 
-  onSearchChange(){
+  onSearchChange(): void{
     this.shopParams.pageNumber =1;
     this.getProducts();  
   }
@@ -54,18 +64,19 @@ export class ShopComponent implements OnInit {
 
   getProducts() {
     this.shopService.getProducts(this.shopParams).subscribe({
-      next: (response) => this.products.set(response.data),
+      next: (response) => this.products.set(response),
       error: (error) => console.log(error),
     });
   }
 
-  onSortChange(event: MatSelectionListChange) {
-    const selectedOption = event.options[0];
-    if (selectedOption) {
-      this.shopParams.sort = selectedOption.value;
-      this.getProducts();
-    }
+  handlePageEvent(event: PageEvent){
+    this.shopParams.pageNumber = event.pageIndex + 1;
+    this.shopParams.pageSize = event.pageSize;
+    this.getProducts();
   }
+
+
+
 
   openFiltersDialog() {
     const dialogRef = this.dialogService.open(FilterDialogComponent, {
@@ -80,10 +91,18 @@ export class ShopComponent implements OnInit {
         if (result) {
           this.shopParams.brands = result.selectedBrands;
           this.shopParams.types = result.selectedTypes;
+          this.shopParams.pageNumber = 1;
           // apply filters
-          this.getProducts();
+          this.getProducts();[ ]
         }
       },
     });
   }
+
+  onSortChange(event: MatSelectionListChange): void{
+    this.shopParams.sort = event.options[0].value!;
+    this.shopParams.pageNumber = 1;
+    this.getProducts();
+  }
+
 }

@@ -4,7 +4,6 @@
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
-
 :root {
   @include mat.button-overrides((filled-container-shape: 6px,
       outlined-container-shape: 6px,
@@ -57,3 +56,23 @@ body {
       container-color: green,
       supporting-text-color: white));
 }
+
+.match-input-height{
+  height: var(--mat-form-field-container-height) !important;
+}
+.accent {
+  @include mat.theme(
+      (
+        color: mat.$magenta-palette,
+      )
+    );
+  }
+  
+.warn {
+    @include mat.theme(
+      (
+        color: mat.$red-palette,
+      )
+    );
+  }
+

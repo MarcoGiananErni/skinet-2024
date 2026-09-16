@@ -8,7 +8,7 @@ import { ShopParams } from '../../shared/models/shopParams';
   providedIn: 'root',
 })
 export class ShopService {
-  baseUrl = 'https://localhost:5000/api/';
+  baseUrl = 'http://localhost:5001/api/';
   private http = inject(HttpClient);
   types: string[] = [];
   brands: string[] = [];
@@ -28,7 +28,12 @@ export class ShopService {
       params = params.append('sort', shopParams.sort);
     }
 
-    params = params.append('pageSize', 20);
+    if(shopParams.search){
+      params = params.append('search', shopParams.search)
+    }
+
+    params = params.append('pageSize', shopParams.pageSize);
+    params = params.append('pageIndex', shopParams.pageNumber)
 
     return this.http.get<Pagination<Product>>(this.baseUrl + 'products', { params });
   }
@@ -46,4 +51,9 @@ export class ShopService {
       next: (response) => (this.types = response),
     });
   }
+  
+  getProduct(id:number){
+    return this.http.get<Product>(this.baseUrl + "products/" + id)
+  }
+
 }

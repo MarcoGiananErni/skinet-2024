@@ -4,11 +4,11 @@ import { MatDivider } from '@angular/material/divider';
 import { MatListOption, MatSelectionList } from '@angular/material/list';
 import { MatButton } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-filter-dialog',
-  imports: [MatDivider, MatSelectionList, MatListOption, MatButton, ReactiveFormsModule],
+  imports: [MatDivider, MatSelectionList, MatListOption, MatButton, ReactiveFormsModule, FormsModule],
   templateUrl: './filter-dialog.component.html',
   styleUrl: './filter-dialog.component.scss',
 })
