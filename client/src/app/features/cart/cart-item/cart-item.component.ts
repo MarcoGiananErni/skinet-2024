@@ -1,9 +1,10 @@
-import { Component, input, OnInit } from '@angular/core';
+import { Component, inject, Injectable, input, OnInit } from '@angular/core';
 import { Cart, CartItem } from '../../../shared/models/cart';
-import { RouterLink } from "@angular/router";
+import { RouterLink } from '@angular/router';
 import { MatButton, MatButtonModule, MatIconButton } from '@angular/material/button';
-import { MatIcon } from "@angular/material/icon";
+import { MatIcon } from '@angular/material/icon';
 import { CommonModule, CurrencyPipe } from '@angular/common';
+import { CartService } from '../../../core/services/cart.service';
 
 @Component({
   selector: 'app-cart-item',
@@ -14,17 +15,24 @@ import { CommonModule, CurrencyPipe } from '@angular/common';
     MatIcon,
     CurrencyPipe,
     MatButtonModule,
-    CommonModule
-],
+    CommonModule,
+  ],
   templateUrl: './cart-item.component.html',
   styleUrl: './cart-item.component.scss',
 })
-export class CartItemComponent implements OnInit{
+export class CartItemComponent {
+  item = input.required<CartItem>();
+  cartService = inject(CartService);
 
-  item = input.required<CartItem>()
-  
-  ngOnInit(): void {
-    
+  IncrementQuantity() {
+    this.cartService.addItemToCart(this.item());
   }
 
+  decrementQuantity(){
+    this.cartService.removeItemFromCart(this.item().productId);
+  }
+
+  removeItemFromCart(){
+    this.cartService.removeItemFromCart(this.item().productId, this.item().quantity);
+  }
 }
