@@ -7,6 +7,8 @@ import { NotFoundComponent } from './shared/components/not-found/not-found.compo
 import { ServerErrorComponent } from './shared/components/server-error/server-error.component';
 import { CartComponent } from './features/cart/cart.component';
 import { CheckoutComponent } from './features/checkout/checkout.component';
+import { LoginComponent } from './features/account/login/login.component';
+import { RegisterComponent } from './features/account/register/register.component';
 
 export const routes: Routes = [
   {
@@ -32,6 +34,14 @@ export const routes: Routes = [
   {
     path: 'test-error',
     component: TestErrorComponent,
+  },
+  {
+    path: 'account/login',
+    component: LoginComponent,
+  },
+  {
+    path: 'account/register',
+    component: RegisterComponent,
   },
   {
     path: 'not-found',

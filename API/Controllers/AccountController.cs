@@ -19,7 +19,6 @@ public class AccountController(SignInManager<AppUser> signInManager) : BaseApiCo
         {
             FirstName = registerDto.FirstName,
             LastName = registerDto.LastName,
-
             Email = registerDto.Email,
             UserName = registerDto.Email
         };
@@ -54,12 +53,13 @@ public class AccountController(SignInManager<AppUser> signInManager) : BaseApiCo
 
         var user = await signInManager.UserManager.GetUserByEmailWithAddress(User);
 
+
         return Ok(new
         {
             user.FirstName,
             user.LastName,
             user.Email,
-            Address  = user.Address.ToDto()
+            Address = user.Address.ToDto()
         });
     }
 
@@ -82,10 +82,10 @@ public class AccountController(SignInManager<AppUser> signInManager) : BaseApiCo
         {
             user.Address.UpdateFromDto(addressDto);
         }
-        
+
 
         var result = await signInManager.UserManager.UpdateAsync(user);
-        if(!result.Succeeded) return BadRequest("Problem updating user address");
+        if (!result.Succeeded) return BadRequest("Problem updating user address");
 
         return Ok(user.Address.ToDto());
     }
