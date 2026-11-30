@@ -9,7 +9,7 @@ public class CartController(ICartService cartService): BaseApiController
     [HttpGet]
     public async Task<ActionResult<ShoppingCart>> GetCartById(string id)
     {
-        var cart = await cartService.GetCarAsync(id);
+        var cart = await cartService.GetCartAsync(id);
         return Ok(cart ?? new ShoppingCart{Id = id});
     }
 

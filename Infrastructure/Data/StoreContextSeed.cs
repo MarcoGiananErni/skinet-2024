@@ -18,6 +18,19 @@ public class StoreContextSeed
             context.Products.AddRange(products);
             await context.SaveChangesAsync();
         }
+        if (!context.DeliveryMethod.Any())
+        {
+            var productsData = await File.
+                ReadAllTextAsync("../Infrastructure/Data/SeedData/delivery.json");
+
+            var methods = JsonSerializer.Deserialize<List<DeliveryMethod>>(productsData);
+            if (methods == null) return;
+
+            context.DeliveryMethod.AddRange(methods);
+            await context.SaveChangesAsync();
+        }
     }
+
+
 
 }

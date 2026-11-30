@@ -1,8 +1,7 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { User } from '../../shared/models/user';
-import { Address } from '../../shared/models/user';
+import { HttpClient, httpResource } from '@angular/common/http';
+import { Address, LoginData, User } from '../../shared/models/user';
 
 @Injectable({
   providedIn: 'root',
@@ -10,14 +9,15 @@ import { Address } from '../../shared/models/user';
 export class AccountService {
   baseUrl = environment.apiUrl;
   private http = inject(HttpClient);
-  currentUser = signal<User | null>(null);
 
-  login(values: any) {
-    const params = new HttpParams().set('useCookies', 'true');
+  userResources = httpResource<User>(() => ({
+    url: `${this.baseUrl}account/user-info`,
+  }));
+  currentUser = computed(() => this.userResources.hasValue() ? this.userResources.value() : null);
 
-    return this.http.post<User>(this.baseUrl + 'login', values, {
-      params,
-      withCredentials: true,
+  login(values: LoginData) {
+    return this.http.post<void>(this.baseUrl + 'login', values, {
+      params: { useCookies: true },
     });
   }
 
@@ -25,19 +25,8 @@ export class AccountService {
     return this.http.post(this.baseUrl + 'account/register', values);
   }
 
-  getUserInfo() {
-    return this.http
-      .get<User>(this.baseUrl + 'account/user-info', { withCredentials: true })
-      .subscribe({
-        next: (user) => {
-          console.log("this is the user info: ", user)
-          this.currentUser.set(user)
-        },
-      });
-  }
-
   logout() {
-    return this.http.post(this.baseUrl + 'account/logout', {}, {withCredentials: true});
+    return this.http.post(this.baseUrl + 'account/logout', {});
   }
 
   updateAddress(address: Address) {

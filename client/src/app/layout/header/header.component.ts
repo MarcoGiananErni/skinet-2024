@@ -7,31 +7,53 @@ import { MatProgressBar } from '@angular/material/progress-bar';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CartService } from '../../core/services/cart.service';
 import { AccountService } from '../../core/services/account.service';
+import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
+import { MatDivider } from '@angular/material/divider';
 
 @Component({
   selector: 'app-header',
-  imports: [MatIcon, MatButton, MatBadge, MatProgressBar, RouterLink, RouterLinkActive],
+  imports: [
+    MatIcon,
+    MatButton,
+    MatBadge,
+    MatProgressBar,
+    RouterLink,
+    RouterLinkActive,
+    MatMenu,
+    MatMenuTrigger,
+    MatDivider,
+    MatMenuItem,
+  ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
-  busyService = inject(BusyService);
-  cartService = inject(CartService);
-  accountService = inject(AccountService);
-  private router = inject(Router);
-
-  ngInit(){
-    console.log("Current User: ", this.accountService.currentUser())
-  }
+  protected busyService = inject(BusyService);
+  protected cartService = inject(CartService);
+  protected accountService = inject(AccountService);
+  protected router = inject(Router);
 
 
-
-  logout() {
+  logout(){
     this.accountService.logout().subscribe({
       next: () => {
-        this.accountService.currentUser.set(null);
-        this.router.navigateByUrl('/');
-      },
-    });
+        this.accountService.userResources.set(undefined);
+        void this.router.navigateByUrl('/');
+        
+      }
+    })
   }
+
+  // ngInit() {
+  //   console.log('Current User: ', this.accountService.currentUser());
+  // }
+
+  // logout() {
+  //   this.accountService.logout().subscribe({
+  //     next: () => {
+  //       this.accountService.userResources.set(undefined);
+  //       this.router.navigateByUrl('/');
+  //     },
+  //   });
+  // }
 }

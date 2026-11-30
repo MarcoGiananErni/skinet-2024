@@ -10,6 +10,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(req).pipe(
     catchError((err: HttpErrorResponse) => {
+      console.log('This is the error', err.status);
       if (err.status === 400) {
         if(err.error.errors){
           const modelStateErrors = [];
@@ -26,6 +27,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         snackBarServices.error(err.error.title || err.error);
       }
       if (err.status === 401) {
+        console.log("this is hit");
         snackBarServices.error(err.error.title || err.error);
       }
 

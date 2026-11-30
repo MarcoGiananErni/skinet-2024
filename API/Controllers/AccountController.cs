@@ -49,10 +49,10 @@ public class AccountController(SignInManager<AppUser> signInManager) : BaseApiCo
     [HttpGet("user-info")]
     public async Task<ActionResult> GetUserInfo()
     {
+        Console.WriteLine($"This is the user: {User.Identity?.IsAuthenticated}");
         if (User.Identity?.IsAuthenticated == false) return NoContent();
 
         var user = await signInManager.UserManager.GetUserByEmailWithAddress(User);
-
 
         return Ok(new
         {
@@ -68,6 +68,8 @@ public class AccountController(SignInManager<AppUser> signInManager) : BaseApiCo
     {
         return Ok(new { IsAuthenticated = User.Identity?.IsAuthenticated ?? false });
     }
+
+
 
     [Authorize]
     [HttpPost("address")]

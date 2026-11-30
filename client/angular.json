@@ -16,6 +16,10 @@
         },
         "@schematics/angular:service": {
           "type": "service"
+        },
+        "@schematics/angular:guard": {
+          "skipTests": true,
+          "path": "src/core/guard"
         }
       },
       "root": "",
@@ -82,7 +86,7 @@
               "sslKey": "ssl/localhost-key.pem"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development-https"
         },
         "test": {
           "builder": "@angular/build:unit-test"

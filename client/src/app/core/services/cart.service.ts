@@ -1,9 +1,9 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { environment } from '../../../environments/environment';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, httpResource } from '@angular/common/http';
 import { Cart, CartItem } from '../../shared/models/cart';
 import { Product } from '../../shared/models/product';
-import { map } from 'rxjs';
+import { map, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -15,6 +15,15 @@ export class CartService {
   itemCount = computed(() => {
     return this.cart()?.items.reduce((sum, item) => sum + item.quantity, 0);
   });
+  cartId = localStorage.getItem('cart_id');
+  cart$ = this.cartId ? this.getCart(this.cartId) : of(null);
+  cartResources = httpResource<Cart>(() => {
+    const id = this.cartId;
+    if (!id) return undefined;
+
+    return { url: this.baseUrl + 'cart', params: { id } };
+  });
+
 
   totals = computed(() => {
     const cart = this.cart();
@@ -31,7 +40,7 @@ export class CartService {
   });
 
   getCart(id: string) {
-    return this.http.get<Cart>(this.baseUrl + 'cart?id=?' + id).pipe(
+    return this.http.get<Cart>(this.baseUrl + 'cart', { params: { id } }).pipe(
       map((cart) => {
         this.cart.set(cart);
         return cart;
@@ -41,9 +50,13 @@ export class CartService {
 
   setCart(cart: Cart) {
     return this.http.post<Cart>(this.baseUrl + 'cart', cart).subscribe({
-      next: (cart) => this.cart.set(cart),
+      next: (cart) => {
+        this.cart.set(cart);
+        this.cartResources.set(cart);
+      },
     });
   }
+
 
   addItemToCart(item: CartItem | Product, quantity = 1) {
     const cart = this.cart() ?? this.createCart();
@@ -77,6 +90,7 @@ export class CartService {
       next: () => {
         localStorage.removeItem('cart_id');
         this.cart.set(null);
+        this.cartResources.set(undefined);
       }
     })
   }

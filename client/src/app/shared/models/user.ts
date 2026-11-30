@@ -12,3 +12,18 @@ export type Address = {
   country: string;
   postalCode: string;
 };
+
+export type LoginData = {
+  email: string;
+  password:string;
+
+}
+
+export type RegisterData = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+} & LoginData;
+
+

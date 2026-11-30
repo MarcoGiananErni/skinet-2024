@@ -16,7 +16,7 @@ public class CartService(IConnectionMultiplexer redis) : ICartService
         return await _database.KeyDeleteAsync(key);
     }
 
-    public async Task<ShoppingCart?> GetCarAsync(string key)
+    public async Task<ShoppingCart?> GetCartAsync(string key)
     {
         var data = await _database.StringGetAsync(key);
 
@@ -32,6 +32,6 @@ public class CartService(IConnectionMultiplexer redis) : ICartService
 
         if(!created) return null;
 
-        return await GetCarAsync(cart.Id);
+        return await GetCartAsync(cart.Id);
     }
 }

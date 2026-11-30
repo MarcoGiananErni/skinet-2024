@@ -5,6 +5,7 @@ import { MatFormField, MatLabel } from '@angular/material/select';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../../core/services/cart.service';
 import { CurrencyPipe } from '@angular/common';
+import { Location } from '@angular/common';
 @Component({
   selector: 'app-order-summary',
   imports: [MatButton, RouterLink, MatFormField, MatLabel, MatInput, CurrencyPipe],
@@ -12,5 +13,6 @@ import { CurrencyPipe } from '@angular/common';
   styleUrl: './order-summary.component.scss',
 })
 export class OrderSummaryComponent {
-  cartService = inject(CartService);
+  protected cartService = inject(CartService);
+  protected location = inject(Location);
 }

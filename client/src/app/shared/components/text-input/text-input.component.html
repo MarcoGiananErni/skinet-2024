@@ -1,0 +1,13 @@
+<mat-form-field appearance="outline" class="w-full mb-4">
+  <mat-label>{{ label() }}</mat-label>
+  <input
+    matInput
+    [formField]="field()"
+    [type]="type()"
+    [attr.autocomplete]="autocomplete()"
+    [errorStateMatcher]="errorStateMatcher"
+  />
+  @if (field()().errors()[0]; as error) {
+    <mat-error>{{ error.message }}</mat-error>
+  }
+</mat-form-field>

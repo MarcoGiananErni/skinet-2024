@@ -39,6 +39,9 @@ testem.log
 /typings
 __screenshots__/
 
+# Locally generated HTTPS development certificates and private keys
+/ssl/*.pem
+
 # System files
 .DS_Store
 Thumbs.db

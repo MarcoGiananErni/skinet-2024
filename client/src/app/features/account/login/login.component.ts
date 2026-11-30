@@ -1,35 +1,49 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { EmailValidator, FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatCard } from '@angular/material/card';
-import { MatInput, MatInputModule } from '@angular/material/input';
+import { MatInput } from '@angular/material/input';
 import { MatFormField, MatLabel } from '@angular/material/select';
 import { AccountService } from '../../../core/services/account.service';
 import { Router } from '@angular/router';
+import { LoginData } from '../../../shared/models/user';
+import { form, FormField } from '@angular/forms/signals';
+import { finalize } from 'rxjs';
+
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, MatCard, MatFormField, MatInput, MatLabel, MatButton],
+  imports: [ReactiveFormsModule, MatCard, MatFormField, MatInput, MatLabel, MatButton, FormField],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })
 export class LoginComponent {
-  private fb = inject(FormBuilder);
   private accountService = inject(AccountService);
   private router = inject(Router);
+  protected loading = signal(false);
 
-  loginForm = this.fb.group({
-    email: [''],
-    password: [''],
+  private redirectUrl = this.router.currentNavigation()?.extras?.state?.['attemptedUrl'] ??  '/shop'
+
+  protected loginModel = signal<LoginData>({
+    email: '',
+    password: '',
   });
 
-  onSubmit(){
-    this.accountService.login(this.loginForm.value).subscribe({
+  protected loginForm = form(this.loginModel);
+
+  onSubmit(event: Event){
+    event.preventDefault();
+    this.loading.set(true);
+    this.accountService.login(this.loginModel()).pipe(
+      finalize(() => this.loading.set(false)),
+    ).subscribe({
       next: () => {
-        this.accountService.getUserInfo();
-        this.router.navigateByUrl('/shop');
+        this.accountService.userResources.reload();
+        this.router.navigateByUrl(this.redirectUrl);
       },
-      error: error => console.log("This is the error", error)
-    })
+      error: () =>{
+        this.loading.set(false);
+      }
+    });
   }
 }

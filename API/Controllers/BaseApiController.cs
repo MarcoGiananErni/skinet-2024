@@ -3,7 +3,6 @@ using Azure;
 using Core.Entities;
 using Core.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-
 namespace API.Controllers;
 
 
@@ -17,7 +16,7 @@ public class BaseApiController : ControllerBase
         var items = await repo.ListAsync(spec);
         var count = await repo.CountAsync(spec);
         var pagination = new Pagination<T>(pageIndex, pageSize, count, items);
-        
+
         return Ok(pagination);
     }
 }

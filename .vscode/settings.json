@@ -1,4 +1,14 @@
 {
+    "workbench.activityBar.location": "default",
+    "workbench.statusBar.visible": false,
+    "workbench.editor.showTabs": "single",
+    "editor.minimap.enabled": false,
+    "breadcrumbs.enabled": false,
+    "window.commandCenter": false,
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.patterns": {
+        "appsettings.json": "appsettings.*.json"
+    },
     "python-envs.pythonProjects": [
         {
             "path": "Infrastructure/Config",

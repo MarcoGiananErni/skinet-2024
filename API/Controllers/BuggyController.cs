@@ -24,6 +24,7 @@ public class BuggyController : BaseApiController
     {
         return NotFound("Not a good request");
     }
+
     [HttpGet("internalerror")]
     public IActionResult GetInternalError()
     {
@@ -39,10 +40,11 @@ public class BuggyController : BaseApiController
     [HttpGet("secret")]
     public IActionResult GetSecrete()
     {
-        var name  = User.FindFirst(ClaimTypes.Name)?.Value;
+        var name = User.FindFirst(ClaimTypes.Name)?.Value;
         var id = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
         return Ok("Hello " + name + " with the id of " + id);
     }
+
 
 }
