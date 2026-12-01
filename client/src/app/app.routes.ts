@@ -11,6 +11,7 @@ import { LoginComponent } from './features/account/login/login.component';
 import { RegisterComponent } from './features/account/register/register.component';
 import { authGuard } from '../core/guard/auth-guard';
 import { checkoutGuard } from '../core/guard/checkout-guard';
+import { paymentIntentResolver } from '../core/resolvers/payment-intent-resolver';
 
 export const routes: Routes = [
   {
@@ -32,7 +33,8 @@ export const routes: Routes = [
   {
     path: 'checkout',
     component: CheckoutComponent,
-    canActivate: [authGuard, checkoutGuard]
+    canActivate: [authGuard, checkoutGuard],
+    resolve: { paymentIntent: paymentIntentResolver },
   },
   {
     path: 'test-error',
