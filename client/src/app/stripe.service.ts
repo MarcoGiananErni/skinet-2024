@@ -6,11 +6,13 @@ import { loadStripe } from '@stripe/stripe-js';
 import { firstValueFrom } from 'rxjs';
 import { Cart } from './shared/models/cart';
 
+
 @Service()
 export class StripeService {
   private baseUrl = environment.apiUrl;
   private cartService = inject(CartService);
   private http = inject(HttpClient);
+  
 
   private stripeResource = resource({
     loader: () => loadStripe(environment.stripePublicKey),
