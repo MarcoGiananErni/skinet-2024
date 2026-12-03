@@ -45,6 +45,4 @@ public class BuggyController : BaseApiController
 
         return Ok("Hello " + name + " with the id of " + id);
     }
-
-
 }

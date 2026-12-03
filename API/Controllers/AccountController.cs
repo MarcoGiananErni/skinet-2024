@@ -1,14 +1,11 @@
-using System;
-using System.Security.Claims;
 using API.DTOs;
 using API.Extensions;
 using Core.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-
 namespace API.Controllers;
+
 
 public class AccountController(SignInManager<AppUser> signInManager) : BaseApiController
 {
@@ -45,6 +42,8 @@ public class AccountController(SignInManager<AppUser> signInManager) : BaseApiCo
         return NoContent();
     }
 
+
+
     // [Authorize]
     [HttpGet("user-info")]
     public async Task<ActionResult> GetUserInfo()
@@ -63,13 +62,10 @@ public class AccountController(SignInManager<AppUser> signInManager) : BaseApiCo
         });
     }
 
-    [HttpGet]
     public ActionResult GetAuthState()
     {
         return Ok(new { IsAuthenticated = User.Identity?.IsAuthenticated ?? false });
     }
-
-
 
     [Authorize]
     [HttpPost("address")]
