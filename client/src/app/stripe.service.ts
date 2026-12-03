@@ -1,4 +1,4 @@
-import { inject, resource, Service } from '@angular/core';
+import { inject, Injectable, resource } from '@angular/core';
 import { environment } from '../environments/environment';
 import { CartService } from './core/services/cart.service';
 import { HttpClient } from '@angular/common/http';
@@ -7,7 +7,7 @@ import { firstValueFrom } from 'rxjs';
 import { Cart } from './shared/models/cart';
 
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class StripeService {
   private baseUrl = environment.apiUrl;
   private cartService = inject(CartService);

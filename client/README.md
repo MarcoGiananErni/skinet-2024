@@ -7,10 +7,12 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 To start a local development server, run:
 
 ```bash
-ng serve
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Once the server is running, open `https://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+
+Start the ASP.NET Core API at `https://localhost:5000` for the storefront to load its data.
 
 ## Code scaffolding
 
